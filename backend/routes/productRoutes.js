@@ -4,7 +4,9 @@ import {
     getProducts,
     getProductsByCategory,
     getProductById,
-    createProduct
+    createProduct,
+    getSubcategories,
+    getAllSubcategories,
 } from "../controllers/productController.js";
 
 import {
@@ -32,8 +34,10 @@ const memUpload = multer({
 const router = express.Router();
 
 // ── Public routes ─────────────────────────────────────────────
-router.get("/",                       getProducts);
-router.get("/category/:categoryName", getProductsByCategory);
+router.get("/",                                 getProducts);
+router.get("/subcategories",                    getAllSubcategories);
+router.get("/subcategories/:categoryName",      getSubcategories);
+router.get("/category/:categoryName",           getProductsByCategory);
 
 // ── Image search (public — no auth needed) ───────────────────
 router.post("/search-by-image", memUpload.single("image"), searchByImage);

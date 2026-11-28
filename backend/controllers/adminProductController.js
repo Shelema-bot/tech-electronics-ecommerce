@@ -12,6 +12,7 @@ export const createProduct = async (req, res) => {
       originalPrice,
       discountPrice,
       category,
+      subcategory,
       brand,
       stock
     } = req.body;
@@ -37,6 +38,7 @@ export const createProduct = async (req, res) => {
       originalPrice: originalPrice ? Number(originalPrice) : null,
       discountPrice: discountPrice ? Number(discountPrice) : finalPrice,
       category,
+      subcategory: subcategory || "",
       brand,
       stock: Number(stock) || 0,
       images: imagePaths,
@@ -130,7 +132,8 @@ export const updateProduct = async (req, res) => {
     if (req.body.discountPrice !== undefined) {
       product.discountPrice = req.body.discountPrice ? Number(req.body.discountPrice) : null;
     }
-    if (req.body.category) product.category = req.body.category;
+    if (req.body.category)    product.category    = req.body.category;
+    if (req.body.subcategory !== undefined) product.subcategory = req.body.subcategory || "";
     if (req.body.brand !== undefined) product.brand = req.body.brand;
     if (req.body.stock !== undefined) product.stock = Number(req.body.stock);
 

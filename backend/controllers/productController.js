@@ -6,21 +6,23 @@ import { getPagination, getPaginationMeta } from "../utils/pagination.js";
 // @access  Public
 export const getProducts = async (req, res) => {
   try {
-    const { search, category, brand, minPrice, maxPrice, sort } = req.query;
+    const { search, category, subcategory, brand, minPrice, maxPrice, sort } = req.query;
     const { page, limit, skip } = getPagination(req.query);
 
-    // Show products that are either explicitly public OR have no isPublic field
-    // (backward compat: all products created before the isPublic field existed)
     const filter = { $or: [{ isPublic: true }, { isPublic: { $exists: false } }] };
 
-    if (category) filter.category = { $regex: new RegExp(category, "i") };
-    if (brand)    filter.brand    = { $regex: new RegExp(brand, "i") };
-    if (search)   filter.$or = [
-      { name:        { $regex: new RegExp(search, "i") } },
-      { brand:       { $regex: new RegExp(search, "i") } },
-      { category:    { $regex: new RegExp(search, "i") } },
-      { description: { $regex: new RegExp(search, "i") } },
-    ];
+    if (category)    filter.category    = { $regex: new RegExp(category, "i") };
+    if (subcategory) filter.subcategory = { $regex: new RegExp(subcategory, "i") };
+    if (brand)       filter.brand       = { $regex: new RegExp(brand, "i") };
+    if (search) {
+      filter.$or = [
+        { name:        { $regex: new RegExp(search, "i") } },
+        { brand:       { $regex: new RegExp(search, "i") } },
+        { category:    { $regex: new RegExp(search, "i") } },
+        { subcategory: { $regex: new RegExp(search, "i") } },
+        { description: { $regex: new RegExp(search, "i") } },
+      ];
+    }
     if (minPrice || maxPrice) {
       filter.price = {};
       if (minPrice) filter.price.$gte = Number(minPrice);
@@ -162,4 +164,48 @@ export const createProduct = async (req, res) => {
 
     }
 
+};
+
+// @desc  Get distinct subcategories for a main category
+// @route GET /api/products/subcategories/:categoryName
+// @access Public
+export const getSubcategories = async (req, res) => {
+  try {
+    const { categoryName } = req.params;
+    const filter = {
+      category: { $regex: new RegExp(categoryName, "i") },
+      subcategory: { $ne: "" },
+      $or: [{ isPublic: true }, { isPublic: { $exists: false } }],
+    };
+    const subcats = await Product.distinct("subcategory", filter);
+    res.status(200).json({ success: true, subcategories: subcats.filter(Boolean).sort() });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+// @desc  Get all distinct subcategories across the whole catalog
+// @route GET /api/products/subcategories
+// @access Public
+export const getAllSubcategories = async (req, res) => {
+  try {
+    const filter = {
+      subcategory: { $ne: "" },
+      $or: [{ isPublic: true }, { isPublic: { $exists: false } }],
+    };
+    const raw = await Product.aggregate([
+      { $match: filter },
+      { $group: { _id: { category: "$category", subcategory: "$subcategory" } } },
+      { $sort: { "_id.category": 1, "_id.subcategory": 1 } },
+    ]);
+    // Build { [category]: [subcategory, ...] } map
+    const map = {};
+    raw.forEach(({ _id: { category, subcategory } }) => {
+      if (!map[category]) map[category] = [];
+      map[category].push(subcategory);
+    });
+    res.status(200).json({ success: true, subcategoryMap: map });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
 };

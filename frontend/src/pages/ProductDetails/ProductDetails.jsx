@@ -140,6 +140,37 @@ function ProductDetails() {
   return (
     <div className="product-details">
 
+      {/* ── Breadcrumb ── */}
+      <nav className="pd-breadcrumb" aria-label="breadcrumb">
+        <Link to="/" className="pd-bc-link">Home</Link>
+        <span className="pd-bc-sep">›</span>
+        <Link to="/products" className="pd-bc-link">All Products</Link>
+        {product.category && (
+          <>
+            <span className="pd-bc-sep">›</span>
+            <Link
+              to={`/products?category=${encodeURIComponent(product.category)}`}
+              className="pd-bc-link"
+            >
+              {product.category}
+            </Link>
+          </>
+        )}
+        {product.subcategory && (
+          <>
+            <span className="pd-bc-sep">›</span>
+            <Link
+              to={`/products?category=${encodeURIComponent(product.category)}&subcategory=${encodeURIComponent(product.subcategory)}`}
+              className="pd-bc-link"
+            >
+              {product.subcategory}
+            </Link>
+          </>
+        )}
+        <span className="pd-bc-sep">›</span>
+        <span className="pd-bc-current">{product.name}</span>
+      </nav>
+
       <div className="product-main flex-col lg:flex-row">
 
         {/* Images */}
@@ -192,7 +223,25 @@ function ProductDetails() {
           </div>
 
           <p><strong>{t("product.brand", "Brand")}:</strong> {product.brand}</p>
-          <p><strong>{t("product.category", "Category")}:</strong> {product.category}</p>
+          <p><strong>{t("product.category", "Category")}:</strong>{" "}
+            <Link
+              to={`/products?category=${encodeURIComponent(product.category)}`}
+              style={{ color:"#2563eb", textDecoration:"none", fontWeight:600 }}
+            >
+              {product.category}
+            </Link>
+            {product.subcategory && (
+              <>
+                {" › "}
+                <Link
+                  to={`/products?category=${encodeURIComponent(product.category)}&subcategory=${encodeURIComponent(product.subcategory)}`}
+                  style={{ color:"#2563eb", textDecoration:"none", fontWeight:600 }}
+                >
+                  {product.subcategory}
+                </Link>
+              </>
+            )}
+          </p>
 
           <div className="product-description">
             <h3>{t("product.description", "Description")}</h3>

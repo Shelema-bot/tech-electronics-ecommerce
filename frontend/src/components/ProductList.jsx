@@ -8,6 +8,7 @@ import { useToast } from "../context/ToastContext";
 import { usePreference } from "../context/PreferenceContext";
 import { getImageUrl } from "../utils/imageUrl";
 import { CAT_IMAGE_MAP } from "./CategoryCard/CategoryCard";
+import { SUBCATEGORY_MAP } from "../data/subcategoryMap";
 import Pagination from "./common/Pagination";
 import "./ProductList.css";
 
@@ -36,6 +37,7 @@ function ProductList() {
   const currentTab    = searchParams.get("tab") || "all";
   const selectedBrand = searchParams.get("brand") || "";
   const category      = searchParams.get("category") || "";
+  const subcategory   = searchParams.get("subcategory") || "";
   const search        = searchParams.get("search")   || "";
 
   const { addToCart }                   = useCart();
@@ -128,6 +130,11 @@ function ProductList() {
     filtered = filtered.filter(p => String(p?.category || "").toLowerCase().trim() === catQuery);
   }
 
+  if (subcategory) {
+    const subQuery = String(subcategory).toLowerCase().trim();
+    filtered = filtered.filter(p => String(p?.subcategory || "").toLowerCase().trim() === subQuery);
+  }
+
   if (search) {
     const sQuery = String(search).toLowerCase().trim();
     filtered = filtered.filter(p =>
@@ -212,7 +219,7 @@ function ProductList() {
     navigate("/products");
   };
 
-  const activeFilters = (category ? 1 : 0) + (priceMax ? 1 : 0) + (sort !== "default" ? 1 : 0) + (selectedBrand ? 1 : 0) + (currentTab !== "all" ? 1 : 0);
+  const activeFilters = (category ? 1 : 0) + (subcategory ? 1 : 0) + (priceMax ? 1 : 0) + (sort !== "default" ? 1 : 0) + (selectedBrand ? 1 : 0) + (currentTab !== "all" ? 1 : 0);
 
   const pageTitle = selectedBrand
     ? `${selectedBrand} ${t("product.products", "Products")}`
@@ -220,6 +227,8 @@ function ProductList() {
     ? `🔥 ${t("product.hotDealsTitle", "Hot Deals & Clearances")}`
     : currentTab === "new"
     ? `✨ ${t("product.newArrivalsTitle", "New Arrivals")}`
+    : subcategory
+    ? `${subcategory} ${t("product.products", "Products")}`
     : category
     ? `${category} ${t("product.products", "Products")}`
     : search
@@ -371,6 +380,47 @@ function ProductList() {
             })}
           </div>
 
+          {/* Subcategory filter — only shown when a category is selected */}
+          {category && SUBCATEGORY_MAP[category] && (
+            <div className="pl-filter-group">
+              <h4>
+                {category} Subcategories
+                {subcategory && (
+                  <button
+                    className="pl-clear-sub-btn"
+                    onClick={() => {
+                      const params = new URLSearchParams(searchParams);
+                      params.delete("subcategory");
+                      navigate(`/products?${params.toString()}`);
+                    }}
+                  >
+                    ✕ Clear
+                  </button>
+                )}
+              </h4>
+              <div className="pl-sub-chips">
+                {SUBCATEGORY_MAP[category].map(sub => (
+                  <button
+                    key={sub}
+                    className={`pl-sub-chip ${subcategory === sub ? "active" : ""}`}
+                    onClick={() => {
+                      setSidebarOpen(false);
+                      const params = new URLSearchParams(searchParams);
+                      if (subcategory === sub) {
+                        params.delete("subcategory");
+                      } else {
+                        params.set("subcategory", sub);
+                      }
+                      navigate(`/products?${params.toString()}`);
+                    }}
+                  >
+                    {sub}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Price */}
           <div className="pl-filter-group">
             <h4>{t("product.maxPrice", "Max Price")} ({currency.code})</h4>
@@ -488,7 +538,10 @@ function ProductList() {
                         <Link to={`/product/${product._id}`} className="pl-name-link">
                           <h3 className="pl-name">{product.name}</h3>
                         </Link>
-                        {product.category && <p className="pl-category">{product.category}</p>}
+                        {product.subcategory
+                          ? <p className="pl-category pl-subcategory-tag">{product.category} › {product.subcategory}</p>
+                          : product.category && <p className="pl-category">{product.category}</p>
+                        }
 
                         <div className="pl-footer">
                           <div className="flex items-center gap-2">

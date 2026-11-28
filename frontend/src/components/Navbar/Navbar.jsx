@@ -19,6 +19,7 @@ import { useNotifications } from "../../context/NotificationContext";
 import AnnouncementBar   from "../AnnouncementBar/AnnouncementBar";
 import { usePreference, LANGUAGES } from "../../context/PreferenceContext";
 import { CAT_IMAGE_MAP } from "../CategoryCard/CategoryCard";
+import { SUBCATEGORY_MAP } from "../../data/subcategoryMap";
 import API from "../../api/axios";
 
 const ImageSearch = lazy(() => import("../ImageSearch/ImageSearch"));
@@ -478,6 +479,25 @@ const Navbar = () => {
                     </div>
 
                     <div className="cat-mega-preview-body">
+                      {/* Subcategory pills */}
+                      {hoveredCategory && SUBCATEGORY_MAP[hoveredCategory] && (
+                        <div className="cat-mega-subcats">
+                          {SUBCATEGORY_MAP[hoveredCategory].map(sub => (
+                            <button
+                              key={sub}
+                              type="button"
+                              className="cat-mega-subcat-pill"
+                              onClick={() => {
+                                navigate(`/products?category=${encodeURIComponent(hoveredCategory)}&subcategory=${encodeURIComponent(sub)}`);
+                                closeAll();
+                              }}
+                            >
+                              {sub} ›
+                            </button>
+                          ))}
+                        </div>
+                      )}
+
                       {(() => {
                         const catProds = navProducts
                           .filter(p => {

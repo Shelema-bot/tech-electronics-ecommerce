@@ -1839,3 +1839,30 @@
   color: #1d4ed8;
   font-weight: bold;
 }
+
+/* ── Navbar mega-dropdown subcategory pills ── */
+.cat-mega-subcats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.cat-mega-subcat-pill {
+  padding: 5px 12px;
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.cat-mega-subcat-pill:hover {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}

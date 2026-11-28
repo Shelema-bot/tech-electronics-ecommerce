@@ -6,6 +6,7 @@ const productSchema = new mongoose.Schema(
     description:   { type: String, default: "" },
     brand:         { type: String, default: "" },
     category:      { type: String, required: true, trim: true },
+    subcategory:   { type: String, default: "", trim: true },   // e.g. "Dell" under "Laptops"
     price:         { type: Number, required: true },
     originalPrice: { type: Number, default: null },
     discountPrice: { type: Number, default: null },
@@ -42,6 +43,8 @@ const productSchema = new mongoose.Schema(
 
 // ── Indexes for faster queries ────────────────────────────────
 productSchema.index({ category: 1 });
+productSchema.index({ subcategory: 1 });
+productSchema.index({ category: 1, subcategory: 1 });
 productSchema.index({ isPublic: 1 });
 productSchema.index({ approvalStatus: 1 });
 productSchema.index({ price: 1 });

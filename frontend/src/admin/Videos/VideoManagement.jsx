@@ -28,9 +28,12 @@ function UploadForm({ categories, products, onSuccess, onCancel, editing }) {
   const [thumbFile, setThumb] = useState(null);
   const [videoPreview, setVP] = useState(null);
   const [thumbPreview, setTP] = useState(editing?.thumbnailUrl || null);
-  const [uploading, setUpl]   = useState(false);
-  const [progress,  setProg]  = useState(0);
+  const [uploading,     setUpl]      = useState(false);
+  const [progress,      setProg]     = useState(0);
+  const [durationError, setDurErr]   = useState("");
   const progRef = useRef(null);
+
+  const MAX_DURATION = 90; // seconds
 
   const subcategories = form.category ? (SUBCATEGORY_MAP[form.category] || []) : [];
 
@@ -44,8 +47,35 @@ function UploadForm({ categories, products, onSuccess, onCancel, editing }) {
     const f = e.target.files[0];
     if (!f) return;
     if (f.size > 200 * 1024 * 1024) { toast.error("Video must be under 200 MB"); return; }
-    setVideo(f);
-    setVP(URL.createObjectURL(f));
+
+    // Client-side duration check using an offscreen video element
+    const objectUrl = URL.createObjectURL(f);
+    const tempVideo = document.createElement("video");
+    tempVideo.preload = "metadata";
+    tempVideo.onloadedmetadata = () => {
+      URL.revokeObjectURL(objectUrl);
+      if (tempVideo.duration > MAX_DURATION) {
+        const over = Math.ceil(tempVideo.duration - MAX_DURATION);
+        setDurErr(
+          `Video is ${Math.ceil(tempVideo.duration)}s long — exceeds the 1 min 30 sec (90s) limit by ${over}s. Please trim or choose a shorter clip.`
+        );
+        setVideo(null);
+        setVP(null);
+        e.target.value = "";
+      } else {
+        setDurErr("");
+        setVideo(f);
+        setVP(URL.createObjectURL(f));
+      }
+    };
+    tempVideo.onerror = () => {
+      URL.revokeObjectURL(objectUrl);
+      // Can't read metadata — allow upload; backend will enforce duration
+      setDurErr("");
+      setVideo(f);
+      setVP(URL.createObjectURL(f));
+    };
+    tempVideo.src = objectUrl;
   };
 
   const handleThumb = (e) => {
@@ -122,9 +152,15 @@ function UploadForm({ categories, products, onSuccess, onCancel, editing }) {
           {/* Video File */}
           {!editing && (
             <div style={{ gridColumn:"1/-1" }}>
-              <label style={lbl}>Video File * (MP4 / WebM, max 200 MB)</label>
+              <label style={lbl}>Video File * (MP4 / WebM, max 200 MB, max 1 min 30 sec)</label>
               <input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={handleVideo} style={{ ...inp, background:"#f1f5f9", cursor:"pointer", padding:10 }} required={!editing} />
-              {videoPreview && (
+              {durationError && (
+                <div style={{ marginTop:6, padding:"8px 12px", background:"#fee2e2", border:"1px solid #fca5a5", borderRadius:6, color:"#dc2626", fontSize:13, display:"flex", alignItems:"flex-start", gap:6 }}>
+                  <span>⚠️</span>
+                  <span>{durationError}</span>
+                </div>
+              )}
+              {!durationError && videoPreview && (
                 <video src={videoPreview} controls muted style={{ marginTop:8, width:"100%", maxHeight:200, borderRadius:8, background:"#000" }} />
               )}
             </div>
@@ -210,7 +246,7 @@ function UploadForm({ categories, products, onSuccess, onCancel, editing }) {
         )}
 
         <div style={{ display:"flex", gap:10, marginTop:8 }}>
-          <button type="submit" className="vm-submit-btn" disabled={uploading}>
+          <button type="submit" className="vm-submit-btn" disabled={uploading || !!durationError}>
             {uploading ? "Uploading…" : editing ? "Update Video" : "Upload Video"}
           </button>
           <button type="button" className="vm-cancel-btn" onClick={onCancel}>Cancel</button>

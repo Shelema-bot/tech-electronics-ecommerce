@@ -10,6 +10,7 @@ import { getImageUrl } from "../utils/imageUrl";
 import { CAT_IMAGE_MAP } from "./CategoryCard/CategoryCard";
 import { SUBCATEGORY_MAP } from "../data/subcategoryMap";
 import Pagination from "./common/Pagination";
+import SubcategoryVideoPlayer from "./SubcategoryVideo/SubcategoryVideoPlayer";
 import "./ProductList.css";
 
 const SORT_OPTIONS = [
@@ -323,8 +324,7 @@ function ProductList() {
       </nav>
 
       {/* ── Top bar ── */}
-      <div className="pl-topbar">
-        <div className="pl-title-area">
+      <div className="pl-topbar">        <div className="pl-title-area">
           <h1>{pageTitle}</h1>
           <span className="pl-count">{sorted.length} {t("product.products", "products")}</span>
         </div>
@@ -455,6 +455,12 @@ function ProductList() {
 
         {/* ── Products Main Area ── */}
         <div className="pl-main">
+
+          {/* ── Subcategory Promotional Video ── */}
+          {category && subcategory && (
+            <SubcategoryVideoPlayer category={category} subcategory={subcategory} />
+          )}
+
           {loading ? (
             <div className="pl-loading">
               <div className="pl-spinner" />

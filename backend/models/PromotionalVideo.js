@@ -14,7 +14,7 @@ const promotionalVideoSchema = new mongoose.Schema(
     videoUrl:            { type: String, required: true },
     cloudinaryPublicId:  { type: String, required: true },
     videoFormat:         { type: String, default: "mp4" },   // mp4 | webm
-    duration:            { type: Number, default: 0 },        // seconds
+    duration:            { type: Number, default: 0 },        // seconds — capped at MAX_DURATION
 
     // ── Cloudinary thumbnail ───────────────────────────────────
     thumbnailUrl:        { type: String, default: "" },
@@ -65,10 +65,15 @@ const promotionalVideoSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// ── Maximum allowed video duration ───────────────────────────
+export const MAX_VIDEO_DURATION_SECONDS = 90; // 1 min 30 sec
+
 // Indexes for efficient public queries
 promotionalVideoSchema.index({ isPublished: 1, approvalStatus: 1, startDate: 1, endDate: 1 });
 promotionalVideoSchema.index({ isFeatured: 1, isPublished: 1 });
 promotionalVideoSchema.index({ category: 1 });
+promotionalVideoSchema.index({ subcategory: 1 });
+promotionalVideoSchema.index({ category: 1, subcategory: 1 });
 promotionalVideoSchema.index({ displayOrder: 1, createdAt: -1 });
 
 /**

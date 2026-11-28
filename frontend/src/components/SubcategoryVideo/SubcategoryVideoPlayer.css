@@ -1,0 +1,110 @@
+/* ════════════ SUBCATEGORY VIDEO PLAYER ════════════ */
+
+.svp-wrap {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  border-radius: 14px;
+  padding: 18px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+/* ── Player ── */
+.svp-player {
+  flex-shrink: 0;
+  width: 280px;
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  background: #000;
+  position: relative;
+}
+
+.svp-video    { width: 100%; height: 100%; object-fit: contain; display: block; }
+.svp-thumb    { width: 100%; height: 100%; position: relative; cursor: pointer; }
+.svp-thumb-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.svp-thumb-fallback {
+  width: 100%; height: 100%; background: #1e293b;
+  display: flex; align-items: center; justify-content: center; font-size: 48px;
+}
+
+.svp-play-btn {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,0.92); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; color: #1e3a8a; padding-left: 3px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.svp-play-btn:hover { transform: translate(-50%, -50%) scale(1.1); }
+
+.svp-duration-badge {
+  position: absolute; bottom: 6px; right: 8px;
+  background: rgba(0,0,0,0.75); color: white;
+  font-size: 11px; font-weight: 700; padding: 2px 7px;
+  border-radius: 4px;
+}
+
+/* ── Info ── */
+.svp-info { flex: 1; min-width: 0; color: white; }
+
+.svp-cat-tag {
+  display: inline-block; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 700;
+  letter-spacing: 0.06em; padding: 3px 10px; border-radius: 20px;
+  margin-bottom: 8px; text-transform: uppercase;
+}
+.svp-title { font-size: 17px; font-weight: 800; color: white; margin: 0 0 6px; line-height: 1.3; }
+.svp-desc  { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.6; margin: 0 0 14px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.svp-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.svp-shop-btn {
+  padding: 9px 20px; background: white; color: #1e3a8a;
+  border: none; border-radius: 8px; font-size: 13px; font-weight: 800;
+  cursor: pointer; transition: all 0.18s; white-space: nowrap;
+}
+.svp-shop-btn:hover { background: #f0f9ff; transform: translateY(-1px); }
+.svp-watch-btn {
+  padding: 9px 16px; background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3); color: white;
+  border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background 0.18s; white-space: nowrap;
+}
+.svp-watch-btn:hover { background: rgba(255,255,255,0.25); }
+
+/* ── Placeholder ── */
+.svp-placeholder { opacity: 0.8; }
+.svp-placeholder-thumb {
+  flex-shrink: 0; width: 280px; aspect-ratio: 16/9;
+  background: rgba(255,255,255,0.08); border: 1px dashed rgba(255,255,255,0.2);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+}
+.svp-placeholder-icon { font-size: 52px; opacity: 0.5; }
+.svp-placeholder-title { font-size: 15px; font-weight: 700; color: rgba(255,255,255,0.8); margin: 0 0 6px; }
+.svp-placeholder-desc  { font-size: 12px; color: rgba(255,255,255,0.55); line-height: 1.6; margin: 0; }
+
+/* ── Skeleton ── */
+.svp-skeleton { opacity: 0.6; }
+.svp-skel-thumb {
+  flex-shrink: 0; width: 280px; aspect-ratio: 16/9; border-radius: 10px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%; animation: svpShimmer 1.5s infinite;
+}
+.svp-skel-info { flex: 1; display: flex; flex-direction: column; gap: 10px; justify-content: center; }
+.svp-skel-line { height: 16px; border-radius: 6px; background: rgba(255,255,255,0.08); animation: svpShimmer 1.5s infinite; }
+.svp-skel-line.tall  { height: 24px; }
+.svp-skel-line.short { width: 60%; }
+@keyframes svpShimmer { from { background-position:-200% 0; } to { background-position:200% 0; } }
+
+/* ── Responsive ── */
+@media (max-width: 700px) {
+  .svp-wrap { flex-direction: column; }
+  .svp-player, .svp-placeholder-thumb, .svp-skel-thumb { width: 100%; }
+  .svp-title { font-size: 15px; }
+}

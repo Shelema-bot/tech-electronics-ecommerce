@@ -1,0 +1,201 @@
+/* ════════════ PROMO VIDEO SECTION ════════════ */
+.pv-section {
+  padding: 56px 5%;
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  position: relative;
+  overflow: hidden;
+}
+.pv-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(37,99,235,0.2) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ── Main layout ── */
+.pv-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Player ── */
+.pv-player-wrap {
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+  aspect-ratio: 16/9;
+  background: #000;
+  position: relative;
+}
+.pv-video {
+  width: 100%; height: 100%;
+  object-fit: contain; display: block;
+}
+.pv-thumbnail {
+  width: 100%; height: 100%;
+  position: relative; cursor: pointer;
+}
+.pv-thumb-img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.pv-thumb-fallback {
+  width: 100%; height: 100%;
+  background: #1e293b;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 80px;
+}
+.pv-thumb-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,0.25);
+  transition: background 0.2s;
+}
+.pv-thumbnail:hover .pv-thumb-overlay { background: rgba(0,0,0,0.15); }
+.pv-play-btn {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 10;
+}
+.pv-play-btn:hover { transform: translate(-50%, -50%) scale(1.1); box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+.pv-play-icon { font-size: 28px; color: #1e3a8a; margin-left: 4px; }
+
+/* ── Info panel ── */
+.pv-info { color: white; }
+.pv-category-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.9);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.pv-title {
+  font-size: 36px; font-weight: 800; color: white;
+  margin: 0 0 14px; line-height: 1.2;
+}
+.pv-desc {
+  font-size: 16px; color: rgba(255,255,255,0.78);
+  line-height: 1.7; margin: 0 0 20px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Related product preview */
+.pv-product-preview {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 10px; padding: 10px 14px;
+  margin-bottom: 20px;
+}
+.pv-prod-img   { width: 48px; height: 48px; border-radius: 7px; object-fit: cover; background: white; }
+.pv-prod-name  { font-size: 14px; font-weight: 700; color: white; }
+.pv-prod-price { font-size: 13px; color: #60a5fa; font-weight: 600; margin-top: 2px; }
+
+/* CTA buttons */
+.pv-cta-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.pv-shop-btn {
+  padding: 13px 28px;
+  background: white; color: #1e3a8a;
+  border: none; border-radius: 9px;
+  font-size: 15px; font-weight: 800; cursor: pointer;
+  transition: all 0.2s; white-space: nowrap;
+}
+.pv-shop-btn:hover { background: #f0f9ff; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255,255,255,0.2); }
+.pv-watch-btn {
+  padding: 13px 20px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white; border-radius: 9px;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+  transition: background 0.2s; white-space: nowrap;
+}
+.pv-watch-btn:hover { background: rgba(255,255,255,0.25); }
+.pv-promo-link {
+  background: transparent; border: none;
+  color: rgba(255,255,255,0.65);
+  font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: color 0.2s; padding: 0;
+}
+.pv-promo-link:hover { color: white; text-decoration: underline; }
+
+/* ── Fallback banner ── */
+.pv-fallback-banner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 40px; flex-wrap: wrap;
+  position: relative; z-index: 1;
+}
+.pv-fallback-left { flex: 1; min-width: 280px; }
+.pv-fallback-tag {
+  display: inline-block; background: rgba(239,68,68,0.25);
+  color: #fca5a5; border: 1px solid rgba(239,68,68,0.3);
+  font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 14px;
+  text-transform: uppercase;
+}
+.pv-fallback-title {
+  font-size: 42px; font-weight: 800; color: white; margin: 0 0 16px; line-height: 1.1;
+}
+.pv-fallback-title span { color: #60a5fa; }
+.pv-fallback-desc { font-size: 17px; color: rgba(255,255,255,0.75); line-height: 1.7; margin-bottom: 28px; }
+.pv-fallback-icons {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 14px;
+  flex-shrink: 0;
+}
+.pv-fallback-icon {
+  width: 72px; height: 72px; border-radius: 18px;
+  background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  animation: pvFloat 4s ease-in-out infinite;
+}
+@keyframes pvFloat {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+/* ── Skeleton loader ── */
+.pv-skeleton {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 52px;
+}
+.pv-skeleton-left {
+  aspect-ratio: 16/9; border-radius: 18px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+  background-size: 200% 100%; animation: pvShimmer 1.5s infinite;
+}
+@keyframes pvShimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.pv-skeleton-right { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.pv-skel-line   { height: 20px; border-radius: 6px; background: rgba(255,255,255,0.08); animation: pvShimmer 1.5s infinite; }
+.pv-skel-line.tall  { height: 40px; }
+.pv-skel-line.short { width: 60%; }
+.pv-skel-btn   { height: 48px; width: 160px; border-radius: 9px; background: rgba(255,255,255,0.08); animation: pvShimmer 1.5s infinite; }
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .pv-container { grid-template-columns: 1fr; gap: 28px; }
+  .pv-title { font-size: 28px; }
+  .pv-skeleton { grid-template-columns: 1fr; }
+  .pv-fallback-title { font-size: 30px; }
+}
+@media (max-width: 640px) {
+  .pv-section { padding: 36px 5%; }
+  .pv-title { font-size: 24px; }
+  .pv-cta-row { flex-direction: column; align-items: flex-start; }
+  .pv-shop-btn, .pv-watch-btn { width: 100%; text-align: center; }
+  .pv-fallback-icons { display: none; }
+}

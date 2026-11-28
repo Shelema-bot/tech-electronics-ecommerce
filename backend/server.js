@@ -49,6 +49,7 @@ import adminPaymentRoutes   from "./routes/adminPaymentRoutes.js";
 import adminReportRoutes    from "./routes/adminReportRoutes.js";
 import sellerPlanRoutes     from "./routes/sellerPlanRoutes.js";
 import meetingRoutes        from "./routes/meetingRoutes.js";
+import videoRoutes          from "./routes/videoRoutes.js";
 
 // ══════════════════════════════════════════════════════════════
 // STARTUP ENVIRONMENT CHECK
@@ -128,6 +129,7 @@ app.use("/api/admin/payments",     adminPaymentRoutes);
 app.use("/api/admin/reports",      adminReportRoutes);
 app.use("/api/seller-plans",       sellerPlanRoutes);
 app.use("/api/meetings",           meetingRoutes);
+app.use("/api/videos",             videoRoutes);
 
 // ── Static uploads ──────────────────────────────────────────────
 app.use("/uploads", express.static("uploads"));

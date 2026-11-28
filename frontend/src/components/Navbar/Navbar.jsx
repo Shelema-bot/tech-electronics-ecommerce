@@ -645,6 +645,13 @@ const Navbar = () => {
                 <Link to="/contact" className="nav-link" onClick={closeAll}>{t("nav.contact")}</Link>
               </li>
 
+              {/* Promotions */}
+              <li className="nav-link-item">
+                <Link to="/promotions" className="nav-link nav-link-promo" onClick={closeAll}>
+                  🎬 {t("nav.promotions", "Promos")}
+                </Link>
+              </li>
+
               {/* Help & Support */}
               <li className="nav-link-item nav-has-panel">
                 <span className="nav-link nav-cat-trigger-text">

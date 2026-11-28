@@ -62,6 +62,8 @@ import SellerPlans from "./admin/SellerPlans/SellerPlans";
 import Meetings from "./admin/Meetings/Meetings";
 import AdminNotifications from "./admin/Notifications/AdminNotifications";
 import AiAssistant from "./components/AiAssistant/AiAssistant";
+import VideoManagement from "./admin/Videos/VideoManagement";
+import Promotions from "./pages/Promotions/Promotions";
 
 function App() {
   return (
@@ -163,6 +165,12 @@ function App() {
         {/* Jobs & Careers / Become a Seller */}
         <Route path="/jobs" element={<><Navbar /><Jobs /><Footer /></>} />
         <Route path="/become-seller" element={<><Navbar /><Jobs /><Footer /></>} />
+
+        {/* Promotions page */}
+        <Route path="/promotions" element={<><Navbar /><Promotions /><Footer /></>} />
+
+        {/* Admin: Video Management */}
+        <Route path="/admin/videos" element={<AdminRoute><VideoManagement /></AdminRoute>} />
 
         {/* 404 */}
         <Route path="*" element={<><Navbar /><NotFound /><Footer /></>} />

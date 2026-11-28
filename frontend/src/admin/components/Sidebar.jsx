@@ -37,6 +37,13 @@ const ALL_MENU = [
     roles: ["SuperAdmin", "Admin", "InventoryManager"],
   },
   {
+    path: "/admin/videos",
+    key: "admin.videoManagement",
+    name: "Video Management",
+    icon: <FaVideo />,
+    roles: ["SuperAdmin", "Admin", "InventoryManager", "Seller"],
+  },
+  {
     path: "/admin?tab=seller-approval",
     key: "admin.sellerApprovals",
     name: "Seller Approvals",

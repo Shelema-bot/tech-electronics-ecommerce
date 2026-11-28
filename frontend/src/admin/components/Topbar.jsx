@@ -31,6 +31,7 @@ const pageMap = {
   "/admin/meetings":          "Meetings",
   "/admin/my-plan":           "My Plan",
   "/admin/notifications":     "Notifications",
+  "/admin/videos":            "Video Management",
 };
 
 const ROLE_COLOR = {

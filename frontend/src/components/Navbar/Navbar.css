@@ -1866,3 +1866,13 @@
   color: white;
   border-color: #2563eb;
 }
+
+/* ── Promotions nav link highlight ── */
+.nav-link-promo {
+  color: #fbbf24 !important;
+  font-weight: 700 !important;
+}
+.nav-link-promo:hover {
+  color: #f59e0b !important;
+  border-bottom-color: #f59e0b !important;
+}
